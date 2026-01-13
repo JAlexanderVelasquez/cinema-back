@@ -1,0 +1,197 @@
+{
+	"info": {
+		"_postman_id": "c7a8b9d0-1e2f-4a3b-9c8d-7e6f5a4b3c2d",
+		"name": "Cinema API MVP",
+		"description": "Postman collection for testing the Cinema Backend MVP endpoints.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Movies",
+			"item": [
+				{
+					"name": "Get All Movies",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/movies",
+							"host": ["{{base_url}}"],
+							"path": ["api", "movies"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search Movies by Title",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/movies?title=Inception",
+							"host": ["{{base_url}}"],
+							"path": ["api", "movies"],
+							"query": [
+								{
+									"key": "title",
+									"value": "Inception"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Movie",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "movie",
+									"value": "{\"title\": \"Avatar\", \"description\": \"A professional marine on a mission.\", \"rating\": \"PG-13\"}",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/movies",
+							"host": ["{{base_url}}"],
+							"path": ["api", "movies"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Movie",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"title\": \"Avatar: The Way of Water\", \"description\": \"Updated description\", \"rating\": \"PG-13\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/movies/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "movies", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Disable Movie",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/movies/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "movies", "1"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Customers",
+			"item": [
+				{
+					"name": "Register Customer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"email\": \"test@example.com\", \"phone\": \"1234567890\", \"firstName\": \"John\", \"lastName\": \"Doe\", \"password\": \"secure123\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/customers/register",
+							"host": ["{{base_url}}"],
+							"path": ["api", "customers", "register"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Customers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/customers",
+							"host": ["{{base_url}}"],
+							"path": ["api", "customers"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Purchases",
+			"item": [
+				{
+					"name": "Create Purchase",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"customerId\": 1, \"tickets\": [{\"movieId\": 1, \"quantity\": 2}]}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/purchases",
+							"host": ["{{base_url}}"],
+							"path": ["api", "purchases"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Purchases by Customer",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/purchases/customer/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "purchases", "customer", "1"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
